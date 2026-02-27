@@ -10,37 +10,43 @@
 <body>
   <header class="header">
     <div class="container header__inner">
-      <a class="brand" href="index.html">
-        <span class="brand__mark">V</span>
-        <span class="brand__name">Vitalize</span>
+      <a class="brand" href="index.html" aria-label="Vitalize Home">
+        <img src="assets/logo.png" alt="Vitalize" class="brand__logo">
       </a>
 
-      <nav class="nav">
+      <nav class="nav" aria-label="Primary navigation">
         <button class="nav__toggle" aria-expanded="false" aria-controls="navMenu">Menu</button>
         <div class="nav__menu" id="navMenu">
           <a href="products.html">Products</a>
-          <a href="index.html#about">About</a>
+          <a href="about.html">About</a>
+          <a href="wholesale.html">Wholesale</a>
           <a class="btn btn--sm" href="index.html">Home</a>
         </div>
       </nav>
     </div>
   </header>
 
-  <main class="section">
-    <div class="container twoCol">
-      <div>
+  <main class="section contactPage" id="contactPage">
+    <div class="container">
+      <div class="sectionHead">
         <h1>Contact</h1>
         <p class="muted">
-          For wholesale & export inquiries, please include your <b>country</b>, <b>channel</b>, and <b>expected volume</b>.
+          For wholesale and export inquiries, please include your <b>country</b>, <b>channel</b>, and <b>expected volume</b>.
         </p>
+      </div>
 
+      <div class="contactHeroMini" aria-label="Contact page visual">
+        <img src="assets/contact-visual.png" alt="Vitalize contact visual" class="contactHeroMini__img" />
+      </div>
+
+      <div class="twoCol">
         <div class="panel">
           <h3>Quick Contact</h3>
           <ul class="list">
-            <li><b>Email:</b> <span class="emailText" id="bizEmail">jun5225@naver.com</span></li>
-<li>
-  <button class="btn btn--sm" type="button" onclick="copyEmail()">Copy Email</button>
-</li>
+            <li><b>Email:</b> <a class="contactLink" href="mailto:jun5225@naver.com"><span id="bizEmail">jun5225@naver.com</span></a></li>
+            <li><b>Phone (Korea):</b> <a class="contactLink" href="tel:+827089839869">+82-70-8983-9869</a></li>
+            <li><b>Instagram:</b> <a class="contactLink" href="https://www.instagram.com/vitalize_adhd/" target="_blank" rel="noopener noreferrer">@vitalize_adhd</a></li>
+            <li><button class="btn btn--sm" type="button" onclick="copyEmail()">Copy Email</button></li>
             <li><b>Message template:</b></li>
           </ul>
 
@@ -53,31 +59,32 @@ Documents needed (COA/spec/label draft):
 Target launch date:
           </pre>
 
-          <p class="tiny muted">
-            *Replace the email address above with your real inbox.
-          </p>
-        </div>
-      </div>
-
-      <div class="panel">
-        <h2>Inquiry Form (optional)</h2>
-        <p class="muted">
-          If you prefer a form, connect Google Forms / Tally / Typeform and paste the link here.
-        </p>
-        <div class="formBox">
-          <p class="muted">✅ Add your form link below:</p>
-          <a class="btn btn--ghost" href="#" onclick="alert('Paste your form link into contact.html (search for: YOUR_FORM_LINK).'); return false;">
-            Add Form Link
-          </a>
-          <p class="tiny muted">
-            In the file <code>contact.html</code>, replace <code>YOUR_FORM_LINK</code> with your form URL.
-          </p>
+          <p class="tiny muted">Business inquiries are monitored during Korea business hours (KST).</p>
         </div>
 
-        <div class="ctaBar ctaBar--stack">
-          <h3>Prefer email?</h3>
-          <a class="btn" href="mailto:hello@vitalize.example?subject=Wholesale%20Inquiry%20-%20Vitalize">Email Us</a>
-          <a class="btn btn--ghost" href="products.html">View Products</a>
+        <div>
+          <div class="panel">
+            <h2>Inquiry Form (optional)</h2>
+            <p class="muted">
+              If you prefer a form, connect Google Forms, Tally, or Typeform and paste the link here.
+            </p>
+            <div class="formBox">
+              <p class="muted">Add your form link below:</p>
+              <a class="btn btn--ghost" href="#" onclick="alert('Paste your form link into contact.html (search for: YOUR_FORM_LINK).'); return false;">
+                Add Form Link
+              </a>
+              <p class="tiny muted">
+                In <code>contact.html</code>, replace <code>YOUR_FORM_LINK</code> with your form URL.
+              </p>
+            </div>
+          </div>
+
+          <div class="ctaBar ctaBar--stack">
+            <h3>Prefer direct contact?</h3>
+            <a class="btn" href="mailto:jun5225@naver.com?subject=Wholesale%20Inquiry%20-%20Vitalize">Email Us</a>
+            <a class="btn btn--ghost" href="tel:+827089839869">Call +82-70-8983-9869</a>
+            <a class="btn btn--ghost" href="products.html">View Products</a>
+          </div>
         </div>
       </div>
     </div>
@@ -85,45 +92,15 @@ Target launch date:
 
   <footer class="footer">
     <div class="container footer__inner">
-      <p class="tiny muted">© <span id="year"></span> Vitalize.</p>
+      <p class="tiny muted">&copy; <span id="year"></span> Vitalize.</p>
       <div class="footer__links">
         <a href="index.html">Home</a>
         <a href="products.html">Products</a>
+        <a href="https://www.instagram.com/vitalize_adhd/" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
     </div>
   </footer>
 
   <script src="script.js"></script>
-  <script>
-  function copyEmail() {
-    const el = document.getElementById("bizEmail");
-    const text = (el && el.textContent ? el.textContent : "").trim();
-
-    if (!text) {
-      alert("Email not found. Check bizEmail element.");
-      return;
-    }
-
-    // file:// 환경에서도 무조건 동작하도록: 우선 prompt로 띄우고,
-    // 가능하면 클립보드 복사까지 시도
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => {
-          alert("Email copied: " + text);
-        }).catch(() => {
-          prompt("Copy this email:", text);
-        });
-      } else {
-        // 보안 컨텍스트가 아니면(로컬 파일 등) prompt로 확실히 보여줌
-        prompt("Copy this email:", text);
-      }
-    } catch (e) {
-      prompt("Copy this email:", text);
-    }
-  }
-</script>
-
-</body>
-</html>
 </body>
 </html>
